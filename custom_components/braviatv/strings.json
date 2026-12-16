@@ -74,6 +74,30 @@
       "terminate_apps": {
         "name": "Terminate apps"
       }
+    },
+    "select": {
+      "picture_mode": {
+        "name": "Picture mode"
+      },
+      "power_saving_mode": {
+        "name": "Power saving mode"
+      }
+    },
+    "switch": {
+      "picture_off": {
+        "name": "Picture off"
+      }
+    },
+    "sensor": {
+      "sound_output": {
+        "name": "Sound output",
+        "state": {
+          "speaker": "TV speakers",
+          "speaker_hdmi": "TV speakers and audio system",
+          "hdmi": "Audio system (HDMI)",
+          "audio_system": "Audio system"
+        }
+      }
     }
   },
   "exceptions": {

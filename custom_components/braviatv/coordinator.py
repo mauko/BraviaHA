@@ -39,6 +39,12 @@ from .const import (
     NICKNAME_PREFIX,
     SourceType,
 )
+from .extras import (
+    PICTURE_MODE,
+    PictureSetting,
+    parse_picture_settings,
+    parse_sound_output,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -127,6 +133,10 @@ class BraviaTVCoordinator(DataUpdateCoordinator[None]):
         self.is_on = False
         self.connected = False
         self.skipped_updates = 0
+        # Extra data (empty/None = not reported by this TV right now).
+        self.power_saving_mode: str | None = None
+        self.picture_settings: dict[str, PictureSetting] = {}
+        self.sound_output: str | None = None
 
         super().__init__(
             hass,
@@ -215,6 +225,7 @@ class BraviaTVCoordinator(DataUpdateCoordinator[None]):
                 await self.async_update_sources()
             await self.async_update_volume()
             await self.async_update_playing()
+            await self.async_update_extras()
         except BraviaNotFound as err:
             if self.skipped_updates < 10:
                 self.connected = False
@@ -248,6 +259,19 @@ class BraviaTVCoordinator(DataUpdateCoordinator[None]):
                     "error": repr(err),
                 },
             ) from err
+
+    async def async_update_extras(self) -> None:
+        """Update power saving mode, picture settings and sound output."""
+        self.power_saving_mode = await self.client.get_power_saving_mode() or None
+        self.picture_settings = parse_picture_settings(
+            await self.client.get_picture_setting()
+        )
+        try:
+            sound_output = await self.client.get_sound_settings()
+        except (IndexError, KeyError, TypeError):
+            # pybravia indexes into the answer; an empty list means unsupported.
+            sound_output = None
+        self.sound_output = parse_sound_output(sound_output)
 
     async def async_update_volume(self) -> None:
         """Update volume information."""
@@ -457,3 +481,17 @@ class BraviaTVCoordinator(DataUpdateCoordinator[None]):
     async def async_terminate_apps(self) -> None:
         """Send command to terminate all applications."""
         await self.client.terminate_apps()
+
+    @catch_braviatv_errors
+    async def async_set_power_saving_mode(self, mode: str) -> None:
+        """Set the power saving mode ("off", "low", "high", "pictureOff")."""
+        if not await self.client.set_power_saving_mode(mode):
+            raise BraviaError(f"setPowerSavingMode {mode} was refused")
+
+    @catch_braviatv_errors
+    async def async_set_picture_mode(self, value: str) -> None:
+        """Set the picture mode (a value from the TV's candidate list)."""
+        resp = await self.client.set_picture_setting(PICTURE_MODE, value)
+        if not isinstance(resp, dict) or resp.get("error"):
+            error = resp.get("error") if isinstance(resp, dict) else resp
+            raise BraviaError(f"setPictureQualitySettings {value} was refused: {error}")

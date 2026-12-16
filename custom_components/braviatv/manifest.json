@@ -1,26 +1,40 @@
 {
   "domain": "braviatv",
   "name": "Sony Bravia TV",
-  "categories": ["media_entertainment.tv_streaming"],
-  "codeowners": ["@bieniu", "@Drafteed"],
+  "categories": [
+    "media_entertainment.tv_streaming"
+  ],
+  "codeowners": [
+    "@bieniu",
+    "@Drafteed"
+  ],
   "config_flow": true,
-  "connectivity": ["network"],
-  "dependencies": ["ssdp"],
+  "connectivity": [
+    "network"
+  ],
+  "dependencies": [
+    "ssdp"
+  ],
   "dhcp": [
     {
       "registered_devices": true
     }
   ],
-  "documentation": "https://www.home-assistant.io/integrations/braviatv",
+  "documentation": "https://github.com/mauko/BraviaHA",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "loggers": ["pybravia"],
-  "quality_scale": "platinum",
-  "requirements": ["pybravia==0.5.3"],
+  "loggers": [
+    "pybravia"
+  ],
+  "requirements": [
+    "pybravia>=0.5.3"
+  ],
   "ssdp": [
     {
       "manufacturer": "Sony Corporation",
       "st": "urn:schemas-sony-com:service:ScalarWebAPI:1"
     }
-  ]
+  ],
+  "issue_tracker": "https://github.com/mauko/BraviaHA/issues",
+  "version": "2026.12.2.1"
 }
