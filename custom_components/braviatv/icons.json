@@ -1,0 +1,25 @@
+{
+  "entity": {
+    "select": {
+      "picture_mode": {
+        "default": "mdi:television-shimmer"
+      },
+      "power_saving_mode": {
+        "default": "mdi:leaf"
+      }
+    },
+    "switch": {
+      "picture_off": {
+        "default": "mdi:television-off",
+        "state": {
+          "off": "mdi:television"
+        }
+      }
+    },
+    "sensor": {
+      "sound_output": {
+        "default": "mdi:speaker"
+      }
+    }
+  }
+}

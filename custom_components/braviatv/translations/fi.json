@@ -1,0 +1,33 @@
+{
+  "entity": {
+    "select": {
+      "picture_mode": {
+        "name": "Kuvatila"
+      },
+      "power_saving_mode": {
+        "name": "Virransäästötila"
+      }
+    },
+    "switch": {
+      "picture_off": {
+        "name": "Kuva pois"
+      }
+    },
+    "sensor": {
+      "sound_output": {
+        "name": "Äänilähtö",
+        "state": {
+          "speaker": "TV:n kaiuttimet",
+          "speaker_hdmi": "TV:n kaiuttimet ja äänijärjestelmä",
+          "hdmi": "Äänijärjestelmä (HDMI)",
+          "audio_system": "Äänijärjestelmä"
+        }
+      }
+    },
+    "button": {
+      "terminate_apps": {
+        "name": "Sulje sovellukset"
+      }
+    }
+  }
+}
