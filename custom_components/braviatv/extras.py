@@ -68,6 +68,10 @@ PICTURE_MODE_NAMES = {
     "dolbyVisionBright": "Dolby Vision Bright",
     "dolbyVisionDark": "Dolby Vision Dark",
     "dolbyVisionVivid": "Dolby Vision Vivid",
+    # Values the XR-65A80J reports while Dolby Vision plays (seen 2026-12-16).
+    "dvBright": "Dolby Vision Bright",
+    "dvDark": "Dolby Vision Dark",
+    "dvVivid": "Dolby Vision Vivid",
     "IMAXEnhanced": "IMAX Enhanced",
     "netflixAdaptive": "Netflix Adaptive",
     "professional": "Professional",
