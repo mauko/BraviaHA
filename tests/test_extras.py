@@ -86,6 +86,7 @@ def test_picture_attributes():
     [
         ("cinema", "Cinema"),
         ("dolbyVisionDark", "Dolby Vision Dark"),
+        ("dvBright", "Dolby Vision Bright"),
         ("IMAXEnhanced", "IMAX Enhanced"),
         ("someNewMode", "Some New Mode"),
         ("hdr_vivid", "Hdr Vivid"),
