@@ -23,6 +23,7 @@
   "documentation": "https://github.com/mauko/BraviaHA",
   "integration_type": "device",
   "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/mauko/BraviaHA/issues",
   "loggers": [
     "pybravia"
   ],
@@ -35,6 +36,5 @@
       "st": "urn:schemas-sony-com:service:ScalarWebAPI:1"
     }
   ],
-  "issue_tracker": "https://github.com/mauko/BraviaHA/issues",
   "version": "2026.12.2.1"
 }
